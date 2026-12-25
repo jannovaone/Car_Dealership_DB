@@ -1,0 +1,29 @@
+PostgreSQL 15.20
+OK sql/01_schema.sql (31 statements)
+OK sql/02_seed.sql (16 statements)
+OK sql/03_views_and_functions.sql (8 statements)
+OK sql/04_analytics.sql (13 statements)
+Analytics queries returned 4, 8, 96, 12, 17, 3, 1, 4, 12, 4, 3, 86 rows.
+OK sql/05_demo_transaction.sql (5 statements)
+PASS: fixtures and analytical aggregates
+PASS: negative catalog price rejected
+PASS: zero sale price rejected
+PASS: mandatory client enforced
+PASS: client foreign key enforced
+PASS: incompatible car/configuration rejected
+PASS: duplicate document identifier rejected
+PASS: commission range enforced
+PASS: one loan per sale
+PASS: loan cannot exceed sale price
+PASS: sale-price changes preserve loan integrity
+PASS: invalid loan duration rejected
+PASS: duplicate active test-drive slot rejected
+PASS: cancelled slot can be rebooked
+PASS: invalid loan rolls back entire sale
+PASS: incomplete financing rejected
+PASS: financed sale created and credit cascades on delete
+PASS: cash sale created
+ALL INTEGRITY TESTS PASSED
+OK tests/test_integrity.sql (4 statements)
+After rollback: {"deals":"96","revenue":"6724500.00"}
+Standalone setup.sql: PASS (fresh database, integrity tests repeated; {"deals":"96","revenue":"6724500.00"})

@@ -1,0 +1,79 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.35", nodesep="0.50", ranksep="0.9", splines=polyline, fontname="DejaVu Sans", fontsize=22, label="Car dealership  |  Relational schema", labelloc=t, fontcolor="#18273a"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#70859a", fontcolor="#475569", arrowsize=0.7, dir=none];
+  cars [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>cars</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">car_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">auto_firm, cars_type</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">model_price, horsepower</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">luggage_volume, engine_capacity</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">top_speed</TD></TR>
+    </TABLE>>];
+  configuration [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>cars_configuration</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">salon_type, body_color</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">cruise_control</TD></TR>
+    </TABLE>>];
+  relation [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#16766e" COLSPAN="2"><FONT COLOR="white"><B>car_configuration_relation</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>PK, FK</B></TD><TD ALIGN="LEFT">car_id</TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>PK, FK</B></TD><TD ALIGN="LEFT">configuration_id</TD></TR>
+    </TABLE>>];
+  staff [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>staff</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">staff_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">staff_name, salary</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">percentage_of_sales</TD></TR>
+    </TABLE>>];
+  client [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>client</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">client_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">client_name, contact_info</TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>UQ</B></TD><TD ALIGN="LEFT">passport</TD></TR>
+    </TABLE>>];
+  deals [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#16766e" COLSPAN="2"><FONT COLOR="white"><B>deals</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>PK</B></TD><TD ALIGN="LEFT">transaction_id</TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>FK</B></TD><TD ALIGN="LEFT">client_id</TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>FK</B></TD><TD ALIGN="LEFT">staff_id</TD></TR>
+    <TR><TD BGCOLOR="#e3f3ef"><B>FK*</B></TD><TD ALIGN="LEFT">car_id, configuration_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">time_deal, price, insurance</TD></TR>
+    </TABLE>>];
+  credit [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>credit</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>FK, UQ</B></TD><TD ALIGN="LEFT">deals_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">amount_of_credit</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">percentage_of_credit</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">term_months</TD></TR>
+    </TABLE>>];
+  testdrive [label=<
+    <TABLE BORDER="1" COLOR="#cbd5e1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+    <TR><TD BGCOLOR="#193c5a" COLSPAN="2"><FONT COLOR="white"><B>testdrive</B></FONT></TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>UQ</B></TD><TD ALIGN="LEFT">application_id</TD></TR>
+    <TR><TD BGCOLOR="#e8f0f7"><B>FK</B></TD><TD ALIGN="LEFT">client_id, car_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">salone_address, testdrive_date</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">status</TD></TR>
+    </TABLE>>];
+  cars -> relation [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  configuration -> relation [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  relation -> deals [taillabel="1", headlabel="0..n", label=" composite FK*", labeldistance=1.5, color="#16766e"];
+  staff -> deals [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  client -> deals [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  deals -> credit [taillabel="1", headlabel="0..1", labeldistance=1.5];
+  client -> testdrive [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  cars -> testdrive [taillabel="1", headlabel="0..n", labeldistance=1.5];
+  {rank=same; cars; configuration;}
+  {rank=same; staff; client; relation;}
+  {rank=same; deals; testdrive;}
+}

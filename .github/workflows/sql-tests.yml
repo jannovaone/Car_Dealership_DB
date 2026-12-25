@@ -1,0 +1,60 @@
+name: PostgreSQL integration tests
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: dealership
+          POSTGRES_USER: dealership
+          POSTGRES_PASSWORD: local_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dealership -d dealership"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: dealership
+      PGPASSWORD: local_ci_only
+      PGDATABASE: dealership
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client if needed
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+      - name: Initialize schema and fixtures
+        run: |
+          psql -v ON_ERROR_STOP=1 -f sql/01_schema.sql
+          psql -v ON_ERROR_STOP=1 -f sql/02_seed.sql
+          psql -v ON_ERROR_STOP=1 -f sql/03_views_and_functions.sql
+      - name: Run analytical queries and transactional demo
+        run: |
+          psql -v ON_ERROR_STOP=1 -f sql/04_analytics.sql
+          psql -v ON_ERROR_STOP=1 -f sql/05_demo_transaction.sql
+      - name: Verify integrity and expected demo results
+        run: psql -v ON_ERROR_STOP=1 -f tests/test_integrity.sql
+      - name: Check standalone setup against modular sources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          setup = Path("setup.sql").read_text()
+          for f in ["01_schema.sql", "02_seed.sql", "03_views_and_functions.sql"]:
+              assert Path("sql", f).read_text() in setup, f"setup.sql is stale: {f}"
+          PY
+      - name: Verify standalone setup on a separate database
+        run: |
+          createdb dealership_standalone
+          psql -d dealership_standalone -v ON_ERROR_STOP=1 -f setup.sql
+          psql -d dealership_standalone -v ON_ERROR_STOP=1 -f tests/test_integrity.sql
