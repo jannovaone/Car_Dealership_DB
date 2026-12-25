@@ -1,6 +1,6 @@
 # Car Dealership Database
 
-A relational PostgreSQL database for a car dealership: a catalog of vehicles and configurations, customer and employee records, sales, financing, and test-drive bookings. Originally developed as a database coursework project at Saint Petersburg State University (2024); subsequently refined into a reproducible SQL portfolio project.
+A relational PostgreSQL database for a car dealership: a catalog of vehicles and configurations, customer and employee records, sales, financing, and test-drive bookings. Originally developed as a database coursework project at Saint Petersburg State University (2024).
 
 **Stack:** PostgreSQL 15 • SQL • PL/pgSQL • pgAdmin 4 • Docker Compose • GitHub Actions
 
