@@ -159,4 +159,3 @@ Car-Dealership-Database/
 - A single loan is allowed per sale. No repayment schedule or historical commission-rate ledger is modeled.
 - The scripts install into a fresh database/schema, not as an in-place migration of the old dump.
 
-**Author:** Zhanna Novikova (Applied Mathematics and Informatics, SPbU).
